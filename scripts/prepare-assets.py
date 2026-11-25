@@ -5,10 +5,10 @@ Requires Pillow, numpy, OpenCV and the u2netp.onnx segmentation model at
 Model: https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
 """
 from pathlib import Path
-from collections import deque
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
+import runpy
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'public' / 'assets'
@@ -27,22 +27,5 @@ rgba = photo.convert('RGBA')
 rgba.putalpha(alpha)
 rgba.save(out / 'equipo.webp', quality=94)
 
-logo = Image.open(root / 'img' / 'logo.png').convert('RGBA')
-protected = Image.new('L', logo.size, 0)
-ImageDraw.Draw(protected).polygon([(86,88),(139,75),(192,89),(190,127),(175,160),(140,178),(106,163),(91,133)], fill=255)
-pixels = logo.load()
-w, h = logo.size
-seen = set()
-queue = deque([(0,0)])
-while queue:
-    x,y = queue.popleft()
-    if (x,y) in seen or not (0 <= x < w and 0 <= y < h):
-        continue
-    seen.add((x,y))
-    r,g,b,a = pixels[x,y]
-    if min(r,g,b) < 238 or protected.getpixel((x,y)):
-        continue
-    pixels[x,y] = (r,g,b,0)
-    queue.extend(((x+1,y),(x-1,y),(x,y+1),(x,y-1)))
-logo.crop((42,38,244,209)).save(out / 'logo.png')
+runpy.run_path(str(root / 'scripts/refresh-brand.py'))
 print('Supplied photo and logo prepared. No generated imagery.')

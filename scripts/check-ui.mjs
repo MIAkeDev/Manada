@@ -12,6 +12,14 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.screenshot({ path: '.sites-runtime/desktop.png', fullPage: true });
+  for (const viewport of [{ width: 1830, height: 917 }, { width: 1366, height: 768 }]) {
+    await page.setViewportSize(viewport);
+    for (const selector of ['.training-position', '.stats-position', '.values-position', '.join-button']) {
+      const bounds = await page.locator(selector).boundingBox();
+      if (!bounds || bounds.y < 0 || bounds.y + bounds.height > viewport.height) throw new Error(`Clipped ${selector} at ${viewport.width}x${viewport.height}`);
+    }
+    await page.screenshot({ path: `.sites-runtime/desktop-${viewport.width}.png`, fullPage: true });
+  }
   await page.getByRole('button', { name: 'ÚNETE AL EQUIPO', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'visible' });
   await page.getByRole('button', { name: 'Ver categorías', exact: true }).click();
@@ -29,6 +37,8 @@ try {
   await page.getByRole('button', { name: 'EL CLUB', exact: true }).click();
   await page.getByRole('heading', { name: 'Somos una manada.' }).waitFor();
   await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 320, height: 740 });
+  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('Horizontal overflow on small mobile.');
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.screenshot({ path: '.sites-runtime/tablet.png', fullPage: true });
   if (errors.length) throw new Error(errors.join('\n'));

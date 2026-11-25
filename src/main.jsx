@@ -64,6 +64,7 @@ function App() {
     <main className="hero" id="inicio">
       <div className="court-background" aria-hidden="true" />
       <div className="atmosphere" aria-hidden="true" />
+      <div className="hero-stage">
       <div className="halftone halftone-top" aria-hidden="true" />
       <div className="halftone halftone-bottom" aria-hidden="true" />
       <svg className="speed-lines" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
@@ -81,7 +82,7 @@ function App() {
       </svg>
 
       <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="Manada Basketball — inicio" onClick={() => navigate(null)}><img src={`${assets}logo.png`} alt="Manada Basketball" /><span className="brand-caption">BASKETBALL</span></a>
+        <a className="brand" href="#inicio" aria-label="Manada Basketball — inicio" onClick={() => navigate(null)}><img src={`${assets}logo.png`} alt="Manada Basketball" /></a>
         <span className="header-divider" aria-hidden="true" />
         <nav className={`navigation ${menuOpen ? 'is-open' : ''}`} aria-label="Navegación principal" id="navigation">
           {links.map(([label, target]) => <button key={label} className={`nav-link ${panel === target ? 'active' : ''}`} onClick={() => navigate(target)} aria-current={panel === target ? 'page' : undefined}>{label}</button>)}
@@ -90,7 +91,7 @@ function App() {
         <button className="menu-button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
       </header>
 
-      <div className="team-scene"><img className="team-photo" src={`${assets}equipo.webp`} alt="El entrenador y los cinco jóvenes jugadores de Manada Basketball en su cancha" fetchPriority="high" /></div>
+      <div className="team-scene"><img className="team-photo" src={`${assets}equipo-recortado.webp`} alt="El entrenador y los cinco jóvenes jugadores de Manada Basketball en su cancha" fetchPriority="high" /></div>
       <div className="team-floor" aria-hidden="true" />
 
       <section className="hero-copy" aria-label="Juega en Manada">
@@ -113,6 +114,7 @@ function App() {
       <div className="floating-position values-position"><button className="glass-card values-card" onClick={() => navigate('club')} aria-label="Conoce el club: formación, competencia, valores y comunidad"><div className="card-inner"><div className="laurel"><span>❬</span><Icon name="trophy" /><span>❭</span></div><p>FORMACIÓN<br />COMPETENCIA<br />VALORES<br />COMUNIDAD</p></div></button></div>
       <div className="foreground-ball" aria-hidden="true"><span className="ball-line ball-line-one" /><span className="ball-line ball-line-two" /><span className="ball-line ball-line-three" /><span className="ball-line ball-line-four" /></div>
       <div className="bottom-light" aria-hidden="true" />
+      </div>
     </main>
     <InfoDialog key={panel || 'closed'} panel={panel} onClose={() => setPanel(null)} onNavigate={navigate} />
   </>;
