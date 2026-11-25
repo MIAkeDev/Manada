@@ -28,4 +28,5 @@ rgba.putalpha(alpha)
 rgba.save(out / 'equipo.webp', quality=94)
 
 runpy.run_path(str(root / 'scripts/refresh-brand.py'))
+runpy.run_path(str(root / 'scripts/prepare-cover.py'))
 print('Supplied photo and logo prepared. No generated imagery.')

@@ -63,22 +63,15 @@ function App() {
   return <>
     <main className="hero" id="inicio">
       <div className="court-background" aria-hidden="true" />
+      <div className="court-ground" aria-hidden="true" />
       <div className="atmosphere" aria-hidden="true" />
       <div className="hero-stage">
-      <div className="halftone halftone-top" aria-hidden="true" />
       <div className="halftone halftone-bottom" aria-hidden="true" />
-      <svg className="speed-lines" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+      <svg className="speed-lines" viewBox="0 0 1340 748" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="cyan-streak"><stop stopColor="#00e5f5" stopOpacity="0"/><stop offset=".75" stopColor="#00e5f5"/><stop offset="1" stopColor="#9afaff"/></linearGradient><linearGradient id="white-streak"><stop stopColor="#74c8ff" stopOpacity="0"/><stop offset="1" stopColor="#d8f9ff"/></linearGradient></defs>
-        <path d="M450 240 758 120 563 182Z" fill="url(#cyan-streak)" />
-        <path d="m501 305 340-166-207 123Z" fill="url(#white-streak)" opacity=".6" />
-        <path d="M950 171 1240 81 1148 117Z" fill="url(#white-streak)" opacity=".6" />
-        <path d="m428 681 391-211-153 132Z" fill="url(#cyan-streak)" />
-        <path d="m1425 533 247-188v59Z" fill="url(#cyan-streak)" />
-        <path d="m1497 310 175-118v27Z" fill="url(#cyan-streak)" />
-        <path d="M175 846 433 752 221 831Z" fill="url(#white-streak)" />
-        <path d="M291 941 1077 731 465 941Z" fill="url(#white-streak)" opacity=".35" />
-        <path d="m1307 941 365-173v6l-315 167Z" fill="url(#white-streak)" />
-        <path d="m1403 941 269-107v35l-218 72Z" fill="url(#cyan-streak)" />
+        <path d="M270 180 499 100 369 138Z" fill="url(#cyan-streak)" opacity=".55" />
+        <path d="m1120 391 220-102v20Z" fill="url(#cyan-streak)" />
+        <path d="m1090 748 250-107v25l-193 82Z" fill="url(#cyan-streak)" />
       </svg>
 
       <header className="site-header">
@@ -91,7 +84,7 @@ function App() {
         <button className="menu-button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
       </header>
 
-      <div className="team-scene"><img className="team-photo" src={`${assets}equipo-recortado.webp`} alt="El entrenador y los cinco jóvenes jugadores de Manada Basketball en su cancha" fetchPriority="high" /></div>
+      <div className="team-scene"><img className="team-photo" src={`${assets}equipo-portada.webp`} alt="El entrenador y los cinco jóvenes jugadores de Manada Basketball en su cancha" fetchPriority="high" /></div>
       <div className="team-floor" aria-hidden="true" />
 
       <section className="hero-copy" aria-label="Juega en Manada">
@@ -111,9 +104,7 @@ function App() {
         <section className="glass-card stats-card" aria-label="Nuestra manada en números"><div className="card-inner"><div className="stats-heading"><Icon name="bars" /><h2>NUESTRA MANADA<br />EN NÚMEROS</h2></div><div className="glass-divider" /><dl className="stats-grid"><div><dt>+50</dt><dd>Jugadores</dd></div><div><dt>4</dt><dd>Categorías</dd></div><div><dt>+10</dt><dd>Torneos</dd></div></dl></div></section>
       </div>
 
-      <div className="floating-position values-position"><button className="glass-card values-card" onClick={() => navigate('club')} aria-label="Conoce el club: formación, competencia, valores y comunidad"><div className="card-inner"><div className="laurel"><span>❬</span><Icon name="trophy" /><span>❭</span></div><p>FORMACIÓN<br />COMPETENCIA<br />VALORES<br />COMUNIDAD</p></div></button></div>
-      <div className="foreground-ball" aria-hidden="true"><span className="ball-line ball-line-one" /><span className="ball-line ball-line-two" /><span className="ball-line ball-line-three" /><span className="ball-line ball-line-four" /></div>
-      <div className="bottom-light" aria-hidden="true" />
+      <div className="floating-position values-position"><button className="glass-card values-card" onClick={() => navigate('club')} aria-label="Conoce el club: formación, competencia, valores y comunidad"><div className="card-inner"><div className="laurel"><Icon name="trophy" /></div><p className="values-list"><span>FORMACIÓN</span><span>COMPETENCIA</span><span>VALORES</span><span>COMUNIDAD</span></p></div></button></div>
       </div>
     </main>
     <InfoDialog key={panel || 'closed'} panel={panel} onClose={() => setPanel(null)} onNavigate={navigate} />

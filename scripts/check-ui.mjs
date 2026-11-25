@@ -10,9 +10,10 @@ try {
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  if (!await page.locator('.team-photo').evaluate(img => img.complete && img.naturalWidth > 0)) throw new Error('Team photo did not load.');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.screenshot({ path: '.sites-runtime/desktop.png', fullPage: true });
-  for (const viewport of [{ width: 1830, height: 917 }, { width: 1366, height: 768 }]) {
+  for (const viewport of [{ width: 1340, height: 748 }, { width: 1830, height: 917 }, { width: 1366, height: 768 }]) {
     await page.setViewportSize(viewport);
     for (const selector of ['.training-position', '.stats-position', '.values-position', '.join-button']) {
       const bounds = await page.locator(selector).boundingBox();
@@ -30,6 +31,8 @@ try {
   await page.getByRole('heading', { name: 'Nos vemos en la cancha.' }).waitFor();
   await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
+  const stageWidth = await page.locator('.hero-stage').evaluate(el => el.getBoundingClientRect().width);
+  if (stageWidth > 391) throw new Error('Hero canvas exceeds the mobile viewport.');
   await page.screenshot({ path: '.sites-runtime/mobile.png', fullPage: true });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   if (overflow) throw new Error('Horizontal overflow on mobile.');
