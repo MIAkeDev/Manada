@@ -41,7 +41,7 @@ function InfoDialog({ panel, onClose, onNavigate }) {
   return <dialog ref={ref} className="info-dialog" onCancel={onClose} onClick={event => { if (event.target === event.currentTarget) onClose(); }} aria-labelledby="dialog-title">
     <div className="dialog-content">
       <button className="close-button" aria-label="Cerrar" onClick={onClose}><Icon name="close" /></button>
-      <img className="dialog-logo" src={`${assets}logo.png`} alt="Manada Basketball" />
+      <img className="dialog-logo" src={`${assets}logo-portada.png`} alt="Manada Basketball" />
       <p className="eyebrow">{content.label}</p>
       <h2 id="dialog-title">{content.title}</h2>
       <p className="dialog-description">{content.text}</p>
@@ -71,7 +71,7 @@ function App() {
         <svg className="accent-lines" viewBox="0 0 1774 887" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="silver-line"><stop stopColor="#c8d3dd" stopOpacity="0" /><stop offset=".55" stopColor="#abc5d4" /><stop offset="1" stopColor="#edf2f6" stopOpacity="0" /></linearGradient></defs><path d="M720 287 1045 168 865 246Z" fill="url(#silver-line)" /><path d="m290 887 272-100-55 100Z" fill="#dfe6ec" /></svg>
 
         <header className="site-header">
-          <a className="brand" href="#inicio" aria-label="Manada Basketball — inicio" onClick={() => navigate(null)}><img src={`${assets}logo.png`} alt="Manada Basketball" width="720" height="683" /></a>
+          <a className="brand" href="#inicio" aria-label="Manada Basketball — inicio" onClick={() => navigate(null)}><img src={`${assets}logo-portada.png`} alt="Manada Basketball" width="205" height="178" /></a>
           <span className="header-divider" aria-hidden="true" />
           <nav className={`navigation ${menuOpen ? 'is-open' : ''}`} id="navigation" aria-label="Navegación principal">{links.map(([label, target]) => <button key={label} className={`nav-link ${panel === target ? 'active' : ''}`} onClick={() => navigate(target)} aria-current={panel === target ? 'page' : undefined}>{label}</button>)}</nav>
           <button className="registration" onClick={() => navigate('inscripciones')}><Icon name="users" /><span>INSCRIPCIONES</span></button>

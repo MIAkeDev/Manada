@@ -1,6 +1,6 @@
 # Manada Basketball
 
-Portada en React y Vite basada en la referencia blanca y azul `Manada_ Pasión por el básquet.png`. Conserva los espacios de la composición con un botón más compacto, la marca en degradado y tres adornos flotantes suaves. El logo utiliza el original `img/logo-nuevo-original.png`, preparado con transparencia. El balón y la marca proceden de la referencia, sin generar imágenes.
+Portada en React y Vite basada en la referencia blanca y azul `Manada_ Pasión por el básquet.png`. Conserva los espacios de la composición con un botón más compacto, la marca en degradado y tres adornos flotantes suaves. El logo del encabezado es la versión anterior extraída de la referencia. El balón y la marca también proceden de esa imagen, sin generar imágenes.
 
 ## Ejecutar
 
@@ -24,9 +24,13 @@ El resultado está en `dist/`. La portada utiliza Poppins con archivos locales y
 
 - `src/main.jsx`: textos, navegación, paneles informativos e icono flotante de WhatsApp.
 - `src/styles.css`: composición, adaptación a móviles y animaciones.
-- `public/assets/`: la portada utiliza `balon-aro.webp`, `logo.png`, `marca-manada.png` y `whatsapp.svg`. El degradado de la marca se aplica con una máscara CSS para conservar su tipografía. Los recursos anteriores se conservan para recuperar versiones previas.
+- `public/assets/`: la portada utiliza `balon-aro.webp`, `logo-portada.png`, `marca-manada.png` y `whatsapp.svg`. El degradado de la marca se aplica con una máscara CSS para conservar su tipografía. Los recursos anteriores se conservan para recuperar versiones previas.
 - Las tres decoraciones son SVG y CSS, no interceptan clics y respetan `prefers-reduced-motion`.
 - `scripts/prepare-white-cover.py`: prepara la marca y la imagen a partir de la referencia. Solo es necesario ejecutarlo si se quieren volver a preparar los recursos; requiere Pillow, NumPy y OpenCV.
+
+## Desplegar en Vercel
+
+Importa el repositorio en Vercel. `vercel.json` configura Vite, `npm run build` y la salida `dist`. Si se usa la CLI, ejecuta `npx vercel --prod` desde la raíz del proyecto.
 
 ## WhatsApp
 

@@ -4,3 +4,7 @@ dist/
 outputs/
 *.tar.gz
 *.local
+.vercel/
+.env
+.env.*
+!.env.example

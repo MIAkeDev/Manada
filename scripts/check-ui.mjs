@@ -19,7 +19,7 @@ try {
   if (Math.abs(mark.x-108)>3 || Math.abs(mark.y-264)>3) throw new Error('Brand placement differs from the reference.');
   if (Math.abs(button.x-120)>3 || Math.abs(button.y-664)>10) throw new Error(`CTA placement differs from the reference: ${JSON.stringify(button)}`);
   if (button.width > 300 || button.height > 65 || logo.width > 160) throw new Error('Button or logo was not reduced.');
-  if (!(await page.locator('.brand img').getAttribute('src')).endsWith('/assets/logo.png')) throw new Error('Header does not use the logo prepared from img.');
+  if (!(await page.locator('.brand img').getAttribute('src')).endsWith('/assets/logo-portada.png')) throw new Error('Header does not use the restored logo.');
   if (await page.locator('.floating-accents > span').count() !== 3) throw new Error('Missing floating decorations.');
   await page.screenshot({ path: '.sites-runtime/white-desktop.png', fullPage: true });
   await page.getByRole('button', { name: 'ÚNETE AL EQUIPO', exact: true }).click();
