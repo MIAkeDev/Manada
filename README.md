@@ -1,6 +1,6 @@
 # Manada Basketball
 
-Portada en React y Vite basada en la referencia facilitada. Usa la cancha, la foto del equipo y el logo de `img/`; los originales se conservan sin cambios. Las tarjetas flotantes y los tres destellos turquesa se dibujan con CSS y SVG.
+Portada en React y Vite basada en la referencia blanca y azul `Manada_ Pasión por el básquet.png`. Conserva las proporciones y los espacios de esa imagen; la navegación, los textos y los botones son elementos interactivos. El balón, el logo y la marca se extraen de la referencia, sin generar imágenes.
 
 ## Ejecutar
 
@@ -18,16 +18,17 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-El resultado está en `dist/`. Incluye las fuentes locales Anton, Barlow Condensed y Manrope, distribuidas bajo SIL Open Font License.
+El resultado está en `dist/`. La portada utiliza Poppins con archivos locales y licencia SIL Open Font License incluida.
 
 ## Editar
 
-- `src/main.jsx`: textos, navegación y tarjetas.
+- `src/main.jsx`: textos, navegación, paneles informativos e icono flotante de WhatsApp.
 - `src/styles.css`: composición, adaptación a móviles y animaciones.
-- `public/assets/`: la portada usa `logo.png`, `equipo-usuario.png` y las imágenes de la cancha `cancha-completa.webp` y `suelo-cancha.webp`. La imagen del equipo procede del recorte facilitado por el usuario, con su composición y proporciones originales.
-- `scripts/refresh-brand.py`: retira el fondo azul exterior del nuevo logo conservando el azul de las letras y el blanco del escudo. No necesita descargar modelos ni generar imágenes.
-- `scripts/prepare-cover.py`: prepara las imágenes de la cancha.
-- `scripts/use-provided-cutout.py`: convierte el exterior blanco del recorte facilitado por el usuario a transparencia. Conserva el recorte y las posiciones de las personas; no segmenta de nuevo la foto ni recoloca jugadores.
-- `scripts/prepare-assets.py`: separación del equipo de su fondo original y limpieza del fondo del logo. Requiere Python, Pillow, OpenCV y el modelo de segmentación indicado en el script únicamente si se quieren volver a preparar las imágenes. Las imágenes conservan los píxeles de la foto original; no se generan imágenes.
+- `public/assets/`: la portada utiliza `balon-aro.webp`, `logo-portada.png`, `marca-manada.png` y `whatsapp.svg`. Los recursos anteriores se conservan para recuperar versiones previas.
+- `scripts/prepare-white-cover.py`: prepara la marca y la imagen a partir de la referencia. Solo es necesario ejecutarlo si se quieren volver a preparar los recursos; requiere Pillow, NumPy y OpenCV.
 
-La fecha, horario y cifras reproducen la referencia. La portada no recibe inscripciones ni envía datos: los botones abren información del club.
+## WhatsApp
+
+Define `VITE_WHATSAPP_NUMBER` con el número completo, incluido el código de país y sin símbolos, en `.env.local`. Vuelve a compilar para incluirlo en producción. El icono permanece sin destino mientras no se confirme ese número. No envía mensajes automáticamente.
+
+La portada no recibe inscripciones ni envía datos: los botones abren información del club. El enlace de WhatsApp, una vez configurado, abre una conversación por iniciativa del visitante.
