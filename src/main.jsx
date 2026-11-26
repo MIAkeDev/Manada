@@ -84,7 +84,7 @@ function App() {
         <button className="menu-button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
       </header>
 
-      <div className="team-scene"><img className="team-photo" src={`${assets}equipo-portada.webp`} alt="El entrenador y los cinco jóvenes jugadores de Manada Basketball en su cancha" fetchPriority="high" /></div>
+      <div className="team-scene"><img className="team-photo" src={`${assets}equipo-usuario.png`} alt="El entrenador y los cinco jóvenes jugadores de Manada Basketball en su cancha" fetchPriority="high" /></div>
       <div className="team-floor" aria-hidden="true" />
 
       <section className="hero-copy" aria-label="Juega en Manada">
