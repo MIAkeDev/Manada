@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
+import CoachSection from './CoachSection.jsx';
 
 const assets = '/assets/';
 const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
@@ -85,6 +86,7 @@ function App() {
         </section>
       </div>
     </main>
+    <CoachSection />
     <a className="whatsapp-button" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" aria-disabled={!whatsappUrl}><img src={`${assets}whatsapp.svg`} width="33" height="33" alt="" /></a>
     <InfoDialog key={panel || 'closed'} panel={panel} onClose={() => setPanel(null)} onNavigate={navigate} />
   </>;

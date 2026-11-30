@@ -32,6 +32,14 @@ El resultado está en `dist/`. La portada utiliza Poppins con archivos locales y
 
 Importa el repositorio en Vercel. `vercel.json` configura Vite, `npm run build` y la salida `dist`. Si se usa la CLI, ejecuta `npx vercel --prod` desde la raíz del proyecto.
 
+## Sección del entrenador
+
+`src/CoachSection.jsx` y `src/coach.css` implementan la composición independiente bajo la portada. Las cuatro capturas de `img` se convierten a WebP en `public/assets/coach/`; la foto `img/pincipal.png` se conserva y se prepara con transparencia mediante `scripts/prepare-coach.py`. El script usa Pillow, NumPy, OpenCV y U2NetP en `.sites-runtime/u2netp.onnx`, sin regenerar el rostro ni cambiar las proporciones del entrenador.
+
+La cronología conserva íntegramente los datos facilitados de 2026, 2025 y 2024. Las fotografías tienen animaciones independientes y la entrada de la sección usa IntersectionObserver. La introducción espera 1,5 segundos tras cargar la portada y solo se ejecuta una vez por sesión; se cancela con interacción manual y se omite para anclas, recargas, navegación restaurada y reducción de movimiento.
+
+Para verificar la sección y sus comportamientos: inicia `npm.cmd run dev` y ejecuta `node scripts/check-coach.mjs`. Las capturas de revisión quedan en `.sites-runtime/`.
+
 ## WhatsApp
 
 Define `VITE_WHATSAPP_NUMBER` con el número completo, incluido el código de país y sin símbolos, en `.env.local`. Vuelve a compilar para incluirlo en producción. El icono permanece sin destino mientras no se confirme ese número. No envía mensajes automáticamente.

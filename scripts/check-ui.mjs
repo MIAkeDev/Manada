@@ -6,6 +6,7 @@ const browser = await chromium.launch({ channel: 'msedge', headless: true });
 const errors = [];
 try {
   const page = await browser.newPage({ viewport: { width: 1774, height: 887 }, deviceScaleFactor: 1 });
+  await page.addInitScript(() => sessionStorage.setItem('manada-coach-intro', 'seen'));
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
