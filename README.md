@@ -36,7 +36,7 @@ Importa el repositorio en Vercel. `vercel.json` configura Vite, `npm run build` 
 
 `src/CoachSection.jsx` y `src/coach.css` implementan la composición independiente bajo la portada. Las cuatro capturas de `img` se convierten a WebP en `public/assets/coach/`; la foto `img/pincipal.png` se conserva y se prepara con transparencia mediante `scripts/prepare-coach.py`. El script usa Pillow, NumPy, OpenCV y U2NetP en `.sites-runtime/u2netp.onnx`, sin regenerar el rostro ni cambiar las proporciones del entrenador.
 
-La cronología conserva íntegramente los datos facilitados de 2026, 2025 y 2024. Las fotografías tienen animaciones independientes y la entrada de la sección usa IntersectionObserver. La introducción espera 1,5 segundos tras cargar la portada y solo se ejecuta una vez por sesión; se cancela con interacción manual y se omite para anclas, recargas, navegación restaurada y reducción de movimiento.
+La cronología conserva íntegramente los datos facilitados de 2026, 2025 y 2024. La fotografía principal se muestra de medio cuerpo y ampliada, con las fotografías circulares distribuidas según la referencia. Las animaciones independientes y la entrada de la sección usan CSS e IntersectionObserver. La introducción espera 1,5 segundos tras cargar la portada y se ejecuta una vez por carga, incluidas las recargas desde el inicio; se cancela con interacción manual y se omite para anclas, posiciones restauradas, navegación de regreso y reducción de movimiento.
 
 Para verificar la sección y sus comportamientos: inicia `npm.cmd run dev` y ejecuta `node scripts/check-coach.mjs`. Las capturas de revisión quedan en `.sites-runtime/`.
 

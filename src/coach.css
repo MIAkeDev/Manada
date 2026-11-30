@@ -1,67 +1,62 @@
 @import url('/fonts/fonts.css');
 
-.coach-section { --coach-navy: #08243d; --coach-aqua: #00c9d4; position: relative; isolation: isolate; overflow: clip; min-height: 100svh; padding: 100px 5.5% 104px; scroll-margin-top: 0; color: #102033; background: radial-gradient(ellipse at 21% 37%, #eaf7fa80, transparent 48%), linear-gradient(130deg, #fff 12%, #f6f9fc 72%, #edf5f8); }
-.coach-layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); max-width: 1320px; margin-inline: auto; align-items: start; }
-.coach-photo-column { position: relative; min-width: 0; height: 100%; }
-.coach-visual { position: sticky; top: 28px; height: 820px; max-width: 610px; margin-inline: auto; }
-.coach-blue-panel { position: absolute; z-index: 1; left: 21%; top: 108px; width: 65%; height: 510px; overflow: hidden; border-radius: 32px 40px 32px 28px; transform: skewX(-8deg) rotate(-3deg); background: radial-gradient(ellipse at 20% 15%, #1c6085, transparent 65%), linear-gradient(145deg, #0b3558, #061d34); box-shadow: 0 30px 55px #0b35581c; }
-.coach-blue-panel::after { content: ''; position: absolute; left: -10%; bottom: 23%; width: 125%; height: 7px; transform: rotate(-24deg); background: linear-gradient(90deg, transparent, #00c9d48c, #a8f1f31a); }
-.coach-panel-outline { position: absolute; inset: 20px; border: 1px solid #9dd5e51f; border-radius: 22px; }
-.coach-panel-word { position: absolute; right: -20px; bottom: -12px; font: italic 400px/.9 'Anton', sans-serif; color: transparent; -webkit-text-stroke: 1px #70c4da29; }
-.coach-portrait { position: absolute; z-index: 3; top: 37px; left: 50%; transform: translateX(-42%); width: auto; height: 640px; max-width: 65%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 9px 13px #061f3426); transition: opacity .65s ease; }
-.coach-orbit { position: absolute; z-index: 4; margin: 0; aspect-ratio: 1; opacity: 0; transform: translateY(12px); transition: opacity .55s ease var(--reveal-delay), transform .55s ease var(--reveal-delay); }
-.coach-orbit-drift { width: 100%; height: 100%; padding: 5px; border-radius: 50%; background: #fff; box-shadow: 0 10px 28px #123d5721, 0 2px 6px #123d5712; animation: coach-orbit var(--orbit-duration) ease-in-out var(--orbit-delay) infinite; transition: box-shadow .25s; }
+.coach-section { --coach-navy: #08243d; --coach-aqua: #00c9d4; position: relative; isolation: isolate; min-height: 100svh; overflow: clip; padding: 34px 2% 54px; scroll-margin-top: 0; color: #102033; background: radial-gradient(ellipse at 20% 45%, #eaf6fa90, transparent 60%), linear-gradient(135deg, #f7fafc, #fff 48%, #f0f5f9); }
+.coach-section::after { content: ''; position: absolute; z-index: -1; bottom: -57px; right: -5%; width: 55%; height: 85px; transform: rotate(-4deg); border-radius: 70% 40% 0 0; border-top: 14px solid #00cad5; background: #082c48; }
+.coach-layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 51fr) minmax(0, 49fr); gap: clamp(35px, 4.2vw, 70px); max-width: 1600px; margin-inline: auto; align-items: start; }
+.coach-photo-column { position: relative; min-width: 0; }
+.coach-visual { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1; }
+.coach-blue-panel { position: absolute; z-index: 1; left: 30%; top: 10%; width: 60%; height: 74%; overflow: hidden; border-radius: 28px; transform: skewX(-10deg); background: radial-gradient(ellipse at 15% 40%, #296581, transparent 75%), linear-gradient(140deg, #153c56, #082b45); box-shadow: 0 18px 38px #0b355813; }
+.coach-panel-outline, .coach-panel-word { display: none; }
+.coach-portrait { position: absolute; z-index: 3; top: 0; left: 36%; width: auto; height: 92%; max-width: none; object-fit: contain; object-position: top; filter: drop-shadow(0 7px 10px #061f341a); transition: opacity .6s ease; }
+.coach-orbit { position: absolute; z-index: 4; margin: 0; aspect-ratio: 1; opacity: 0; transform: translateY(10px); transition: opacity .5s ease var(--reveal-delay), transform .5s ease var(--reveal-delay); }
+.coach-orbit-drift { width: 100%; height: 100%; padding: 4px; border-radius: 50%; background: #fff; box-shadow: 0 10px 24px #123d5726; animation: coach-orbit var(--orbit-duration) ease-in-out var(--orbit-delay) infinite; transition: box-shadow .25s; }
 .coach-orbit img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transition: transform .25s; }
 .coach-orbit:hover { z-index: 7; }
-.coach-orbit:hover .coach-orbit-drift { box-shadow: 0 15px 35px #123d5733; }
+.coach-orbit:hover .coach-orbit-drift { box-shadow: 0 14px 28px #123d5733; }
 .coach-orbit:hover img { transform: scale(1.025); }
-.coach-orbit-tna { left: 3%; top: 20px; width: 28%; }
+.coach-orbit-tna { left: 16%; top: 5%; width: 23%; }
 .coach-orbit-tna img { object-position: 50% 20%; }
-.coach-orbit-certificate { left: -1%; top: 245px; width: 30%; }
+.coach-orbit-certificate { left: 4%; top: 31%; width: 27%; }
 .coach-orbit-certificate img { object-position: 50% 35%; }
-.coach-orbit-moquegua { left: 0; top: 486px; width: 33%; }
+.coach-orbit-moquegua { left: 10%; top: 58%; width: 28%; }
 .coach-orbit-moquegua img { object-position: 22% 50%; }
-.coach-orbit-tactics { right: -1%; top: 231px; width: 29%; }
+.coach-orbit-tactics { right: -6%; top: 20.5%; width: 25.4%; }
 .coach-orbit-tactics img { object-position: 55% 38%; }
-.coach-orbit-manada { right: -2%; top: 489px; width: 27%; }
+.coach-orbit-manada { right: -7%; top: 55%; width: 25%; }
 .coach-orbit-manada img { object-position: 50% 70%; }
-.coach-nameplate { position: absolute; z-index: 5; top: 626px; left: 17%; width: 77%; padding: 27px 30px 21px; border-radius: 9px 20px 14px 8px; background: linear-gradient(115deg, #0d3556, #08243d 75%); transform: skewX(-8deg) rotate(-2deg); box-shadow: 0 16px 34px #0b35581c; opacity: 0; translate: 0 12px; transition: opacity .6s ease .2s, translate .6s ease .2s; }
-.coach-nameplate h2 { margin: 0; transform: skewX(8deg); color: #fff; font: italic 800 clamp(42px, 3.7vw, 57px)/.96 'Barlow Condensed', sans-serif; letter-spacing: .02em; }
-.coach-role { position: absolute; left: 28px; top: -15px; padding: 7px 18px; transform: rotate(2deg); background: #46d9de; color: #08243d; border-radius: 4px; }
-.coach-role > span { display: block; transform: skewX(8deg); font-size: 11px; font-weight: 700; letter-spacing: .11em; }
-.coach-caption { position: absolute; top: 790px; left: 22%; display: flex; align-items: center; gap: 12px; margin: 0; font-size: 14px; color: #163b55; }
-.coach-caption > span { width: 27px; height: 2px; background: #00bcca; }
-.coach-section-heading { margin-bottom: 30px; }
-.coach-section-heading > p { margin: 0 0 12px; color: #638093; font-size: 10px; font-weight: 600; letter-spacing: .19em; }
-.coach-section-heading h2 { margin: 0; color: var(--coach-navy); font: italic 700 clamp(37px, 3.25vw, 50px)/1.02 'Barlow Condensed', sans-serif; letter-spacing: .015em; }
-.coach-heading-rule { display: block; width: 58px; height: 3px; margin-top: 18px; background: linear-gradient(90deg, #00bfc9, #9ce8e9); }
-.coach-timeline { position: relative; padding-left: 26px; }
-.coach-timeline::before { content: ''; position: absolute; left: 3px; top: 20px; bottom: 25px; width: 1px; background: linear-gradient(#00bfc9, #98e3e8 85%, transparent); }
-.experience-entry { position: relative; margin-bottom: 20px; opacity: 0; transform: translateY(12px); transition: opacity .6s ease var(--entry-delay), transform .6s ease var(--entry-delay); }
+.coach-nameplate { position: absolute; z-index: 5; top: 80%; left: 22%; width: 62%; padding: 1.6cqw 5cqw; border-radius: 7px 13px; background: linear-gradient(115deg, #09314f, #0b3655); transform: skewX(-18deg); box-shadow: 0 12px 28px #0b355817; opacity: 0; translate: 0 10px; transition: opacity .55s ease .2s, translate .55s ease .2s; }
+.coach-nameplate h2 { margin: 0; transform: skewX(18deg); color: #fff; font: italic 800 clamp(28px, 8.2cqw, 64px)/.94 'Barlow Condensed', sans-serif; letter-spacing: .01em; }
+.coach-role { position: absolute; left: 24%; top: -5cqw; padding: .6cqw 3cqw; background: linear-gradient(100deg, #13cbd5, #9cf1f1); color: #08243d; border-radius: 5px; white-space: nowrap; }
+.coach-role > span { display: block; transform: skewX(18deg); font: italic 800 clamp(11px, 3.1cqw, 24px)/1.2 'Barlow Condensed', sans-serif; }
+.coach-caption { position: absolute; top: 100%; left: 27%; display: flex; align-items: center; gap: 12px; margin: 0; color: #102b44; font-size: clamp(12px, 3cqw, 24px); font-style: italic; line-height: 1.3; white-space: nowrap; }
+.coach-caption > span { width: 7.5cqw; height: 3px; background: #00c9d4; flex-shrink: 0; }
+.coach-experience { padding-right: 26px; }
+.coach-section-heading { margin-bottom: 37px; }
+.coach-section-heading h2 { margin: 0; color: var(--coach-navy); font: italic 800 clamp(32px, 2.65vw, 46px)/1.05 'Barlow Condensed', sans-serif; letter-spacing: .005em; white-space: nowrap; }
+.coach-heading-rule { display: block; width: 92px; height: 5px; margin-top: 10px; border-radius: 8px; background: #00c9d4; }
+.coach-timeline { position: relative; padding-left: 46px; }
+.coach-timeline::before { content: ''; position: absolute; left: 10px; top: 24px; bottom: 105px; width: 1px; background: #31cbd2; }
+.experience-entry { position: relative; padding-top: 14px; margin-bottom: 24px; opacity: 0; transform: translateY(10px); transition: opacity .55s ease var(--entry-delay), transform .55s ease var(--entry-delay); }
 .experience-entry:last-child { margin-bottom: 0; }
-.timeline-node { position: absolute; left: -28px; top: 14px; width: 11px; height: 11px; border: 3px solid #f6fcfd; border-radius: 50%; background: #00bdc9; box-shadow: 0 0 0 1px #83dbe2; }
-.experience-year { position: relative; z-index: 1; display: table; margin: 0 0 -6px 17px; padding: 5px 24px 7px; transform: skewX(-12deg); border-radius: 4px; color: #fff; background: linear-gradient(115deg, #134769, #08243d); box-shadow: 0 5px 12px #143b5010; }
-.experience-year > span { display: block; transform: skewX(12deg); font: italic 700 29px/1 'Barlow Condensed', sans-serif; letter-spacing: .025em; }
-.experience-card { padding: 22px 23px 19px; border: 1px solid #fff; border-radius: 16px; background: linear-gradient(135deg, #ffffffeb, #ffffffb3); box-shadow: 0 8px 24px #143b5009, 0 1px 4px #143b5005; backdrop-filter: blur(7px); }
-.experience-card ul { margin: 0; padding-left: 17px; font-size: 14px; line-height: 1.75; }
-.experience-card li { padding-left: 3px; margin-bottom: 9px; }
+.timeline-node { position: absolute; left: -43px; top: 17px; width: 17px; height: 17px; border: 2px solid #f6fcfd; border-radius: 50%; background: #00c9d4; }
+.experience-year { position: absolute; z-index: 1; top: 0; left: -10px; margin: 0; padding: 5px 23px 7px; transform: skewX(-18deg); border-radius: 7px; color: #fff; background: linear-gradient(115deg, #08243d, #103f60); }
+.experience-year > span { display: block; transform: skewX(18deg); font: italic 800 clamp(31px, 2.5vw, 42px)/1 'Barlow Condensed', sans-serif; letter-spacing: .015em; }
+.experience-card { padding: 22px 25px 20px 124px; border: 1px solid #fff; border-radius: 18px; background: linear-gradient(135deg, #ffffff8c, #ffffff75); box-shadow: 0 9px 20px #123d5710; backdrop-filter: blur(6px); }
+.experience-card ul { margin: 0; padding-left: 15px; font-size: clamp(13px, .88vw, 15.5px); line-height: 1.45; }
+.experience-card li { padding-left: 2px; margin-bottom: 5px; }
 .experience-card li:last-child { margin-bottom: 0; }
-.experience-card li::marker { color: #00b6c3; font-size: .85em; }
-.experience-card .experience-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 20px; padding-top: 7px; font-size: inherit; }
-.experience-teams li { margin-bottom: 0; }
+.experience-card li::marker { color: #00b6c3; }
+.experience-card .experience-teams { display: block; padding-top: 5px; padding-left: 27px; font-size: inherit; line-height: 1.35; }
+.experience-teams li { margin: 0; }
+.experience-teams li::marker { content: '–  '; }
 .coach-streaks { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-.coach-grain { position: absolute; z-index: -1; width: 350px; height: 350px; right: -140px; top: -100px; border: 1px solid #c1d9e326; border-radius: 50%; background: radial-gradient(#bed4de66 .7px, transparent 1px); background-size: 5px 5px; opacity: .28; transform: rotate(-25deg); mask-image: radial-gradient(black, transparent 69%); }
-.coach-grain::before, .coach-grain::after { content: ''; position: absolute; border: 1px solid #91b6c5; border-radius: 50%; }
-.coach-grain::before { width: 105%; height: 70%; top: 10%; left: -3%; }
-.coach-grain::after { width: 65%; height: 105%; top: -3%; left: 14%; }
+.coach-grain { position: absolute; z-index: -1; width: 440px; height: 480px; right: -100px; top: -55px; background: url('/assets/balon-aro.webp') center / cover no-repeat; opacity: .055; filter: grayscale(1); mask-image: radial-gradient(black 10%, transparent 72%); pointer-events: none; }
 .coach-section:not(.coach-visible) .coach-portrait { opacity: 0; }
-.coach-visible .coach-orbit, .coach-visible .coach-nameplate, .coach-visible .experience-entry { opacity: 1; transform: translateY(0); }
-.coach-visible .coach-nameplate { transform: skewX(-8deg) rotate(-2deg); translate: 0 0; }
+.coach-visible .coach-orbit, .coach-visible .experience-entry { opacity: 1; transform: translateY(0); }
+.coach-visible .coach-nameplate { opacity: 1; translate: 0 0; }
 @keyframes coach-orbit { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
-@media (min-width: 1600px) { .experience-card ul { font-size: 14px; } .coach-layout { max-width: 1400px; gap: 90px; } }
-@media (max-width: 1100px) { .coach-section { padding: 76px 5% 80px; } .coach-layout { gap: 35px; } .coach-visual { height: 680px; } .coach-blue-panel { top: 105px; height: 410px; } .coach-portrait { top: 58px; height: 510px; } .coach-orbit-certificate { top: 207px; } .coach-orbit-moquegua { top: 407px; } .coach-orbit-tactics { top: 200px; } .coach-orbit-manada { top: 402px; } .coach-nameplate { top: 519px; padding: 26px 21px 19px; } .coach-nameplate h2 { font-size: 41px; } .coach-role { left: 18px; padding-inline: 12px; } .coach-role > span { font-size: 9px; } .coach-caption { top: 656px; left: 15%; font-size: 12px; gap: 9px; } .experience-card { padding: 21px 17px 16px; } .experience-card ul { font-size: 13px; line-height: 1.8; } .coach-section-heading h2 { font-size: 36px; } }
-@media (max-width: 850px) { .coach-layout { grid-template-columns: 1fr; max-width: 620px; gap: 66px; } .coach-visual { position: relative; top: auto; height: 790px; } .coach-blue-panel { top: 105px; height: 495px; } .coach-portrait { top: 36px; height: 630px; } .coach-orbit-certificate { top: 245px; } .coach-orbit-moquegua { top: 474px; } .coach-orbit-tactics { top: 238px; } .coach-orbit-manada { top: 478px; } .coach-nameplate { top: 610px; padding: 27px 30px 23px; } .coach-nameplate h2 { font-size: 55px; } .coach-role { left: 28px; } .coach-role > span { font-size: 11px; } .coach-caption { top: 777px; left: 23%; font-size: 14px; } .coach-experience { padding-inline: 4%; } .coach-section-heading h2 { font-size: 47px; } .experience-card ul { font-size: 14px; } .experience-card { padding: 24px 24px 20px; } }
-@media (max-width: 600px) { .coach-section { padding: 54px 5% 72px; } .coach-layout { gap: 46px; } .coach-visual { height: 560px; } .coach-blue-panel { left: 20%; top: 77px; width: 66%; height: 343px; border-radius: 22px; } .coach-panel-word { font-size: 270px; } .coach-portrait { top: 20px; height: 430px; } .coach-orbit-drift { padding: 4px; box-shadow: 0 7px 20px #123d571c; } .coach-orbit-tna { top: 10px; left: 1%; width: 28%; } .coach-orbit-certificate { top: 169px; left: -1%; width: 29%; } .coach-orbit-moquegua { top: 326px; left: 0; width: 32%; } .coach-orbit-tactics { top: 169px; right: -1%; width: 29%; } .coach-orbit-manada { top: 333px; right: -1%; width: 27%; } .coach-nameplate { left: 15%; top: 431px; width: 80%; padding: 23px 20px 17px; } .coach-nameplate h2 { font-size: 40px; } .coach-role { left: 18px; top: -13px; padding: 6px 11px; } .coach-role > span { font-size: 9px; } .coach-caption { top: 556px; left: 16%; font-size: 12px; } .coach-experience { padding-inline: 1%; } .coach-section-heading { margin-bottom: 26px; } .coach-section-heading > p { font-size: 9px; letter-spacing: .15em; } .coach-section-heading h2 { font-size: 38px; } .coach-timeline { padding-left: 20px; } .timeline-node { left: -22px; } .experience-card { padding: 23px 17px 18px; } .experience-card ul { font-size: 14px; line-height: 1.8; } .experience-year { margin-left: 13px; } }
-@media (max-width: 360px) { .coach-visual { height: 520px; } .coach-portrait { height: 391px; } .coach-blue-panel { height: 310px; } .coach-orbit-certificate, .coach-orbit-tactics { top: 152px; } .coach-orbit-moquegua, .coach-orbit-manada { top: 295px; } .coach-nameplate { top: 397px; } .coach-nameplate h2 { font-size: 35px; } .coach-caption { top: 512px; font-size: 11px; } .coach-section-heading h2 { font-size: 34px; } }
+@media (max-width: 1250px) and (min-width: 851px) { .coach-layout { gap: 35px; } .coach-section { padding-inline: 2.5%; } .coach-experience { padding-right: 0; } .coach-timeline { padding-left: 28px; } .coach-timeline::before { left: 4px; } .timeline-node { left: -31px; width: 15px; height: 15px; } .experience-card { padding-left: 83px; padding-right: 17px; } .experience-year { padding-inline: 17px; } .coach-section-heading h2 { font-size: 32px; } .coach-section-heading { margin-bottom: 27px; } .coach-caption { gap: 8px; } }
+@media (max-width: 850px) { .coach-section { padding: 35px 6% 54px; } .coach-layout { grid-template-columns: 1fr; max-width: 650px; gap: 65px; } .coach-visual { max-width: 610px; margin-inline: auto; } .coach-orbit-tactics, .coach-orbit-manada { right: 0; } .coach-experience { padding-right: 0; } .coach-section-heading h2 { font-size: 43px; } .experience-card ul { font-size: 14px; line-height: 1.55; } .experience-card { padding-left: 124px; } .experience-year > span { font-size: 39px; } }
+@media (max-width: 600px) { .coach-section { padding: 28px 4.5% 56px; } .coach-layout { gap: 57px; } .coach-orbit-drift { padding: 3px; } .coach-orbit-tna { left: 11%; width: 25%; } .coach-orbit-certificate { left: 1%; width: 27%; } .coach-orbit-moquegua { left: 7%; width: 28%; } .coach-orbit-tactics { right: 0; width: 26%; } .coach-orbit-manada { right: 0; width: 26%; } .coach-blue-panel { border-radius: 18px; } .coach-nameplate { left: 22%; width: 64%; border-radius: 5px 9px; } .coach-caption { left: 23%; gap: 7px; } .coach-caption > span { height: 2px; } .coach-nameplate h2 { font-size: 8.4cqw; } .coach-role { top: -5.7cqw; } .coach-section-heading { margin-bottom: 27px; } .coach-section-heading h2 { font-size: clamp(29px, 8.3vw, 39px); } .coach-heading-rule { width: 65px; height: 3px; margin-top: 10px; } .coach-timeline { padding-left: 22px; } .coach-timeline::before { left: 3px; bottom: 110px; } .timeline-node { left: -25px; top: 13px; width: 14px; height: 14px; } .experience-year { left: 9px; padding: 5px 20px 7px; } .experience-year > span { font-size: 30px; } .experience-entry { padding-top: 27px; margin-bottom: 21px; } .experience-card { padding: 30px 18px 20px; border-radius: 15px; } .experience-card ul { font-size: 14px; line-height: 1.7; } .experience-card li { margin-bottom: 7px; } .experience-card .experience-teams { line-height: 1.5; } .experience-teams li { margin-bottom: 1px; } }
 @media (prefers-reduced-motion: reduce) { .coach-section .coach-orbit, .coach-section .coach-nameplate, .coach-section .experience-entry, .coach-section .coach-portrait { opacity: 1 !important; translate: none !important; transition: none !important; } .coach-section .coach-orbit, .coach-section .experience-entry { transform: none !important; } .coach-orbit-drift { animation: none !important; } }

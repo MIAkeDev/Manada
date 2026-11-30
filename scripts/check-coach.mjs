@@ -12,6 +12,7 @@ try {
   await page.waitForTimeout(850);
   if (await page.locator('.coach-orbit').count() !== 5) throw new Error('Missing circular photographs.');
   if (await page.locator('.experience-entry').count() !== 3) throw new Error('Missing year cards.');
+  if (!(await page.locator('.coach-portrait').getAttribute('src')).includes('medio-cuerpo')) throw new Error('Portrait is not the half-body version.');
   for (const selector of ['.coach-portrait', '.coach-orbit img']) {
     if (!await page.locator(selector).evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0))) throw new Error('Photo failed to load.');
   }
@@ -19,11 +20,14 @@ try {
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(1800);
   if (await page.evaluate(() => scrollY) > 4) throw new Error('Introduction repeated after returning to the cover.');
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForFunction(() => Math.abs(document.querySelector('#coach-section').getBoundingClientRect().top) < 8);
   for (const width of [768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.locator('#coach-section').scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`Horizontal overflow at ${width}px.`);
+    if (width <= 390 && (await page.locator('.coach-visual').boundingBox()).height > 410) throw new Error('The mobile coach composition is too tall.');
     await page.locator('#coach-section').screenshot({ path: `.sites-runtime/coach-${width}.png` });
   }
 

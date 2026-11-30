@@ -23,7 +23,9 @@ if count > 1:
     alpha = Image.fromarray(alpha_array * keep)
 rgba = source.convert('RGBA')
 rgba.putalpha(alpha)
-rgba.crop(alpha.point(lambda p:255 if p>80 else 0).getbbox()).save(out/'julio-cesar.webp', quality=96)
+portrait = rgba.crop(alpha.point(lambda p:255 if p>80 else 0).getbbox())
+portrait.save(out/'julio-cesar.webp', quality=96)
+portrait.crop((0,0,portrait.width,min(330,portrait.height))).save(out/'julio-cesar-medio-cuerpo.webp', quality=96)
 images = {
  'tna.webp': 'Captura de pantalla 2026-11-30 160814.png',
  'certificado.webp': 'Captura de pantalla 2026-11-30 160851.png',

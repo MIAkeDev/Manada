@@ -42,20 +42,17 @@ function useCoachIntro(sectionRef) {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const entry = performance.getEntriesByType('navigation')[0];
-    let alreadyShown = false;
-    try { alreadyShown = sessionStorage.getItem('manada-coach-intro') === 'seen'; } catch { /* Storage can be unavailable. */ }
-    if (location.pathname !== '/' || location.hash || window.scrollY > 4 || alreadyShown || reduced.matches || entry?.type === 'back_forward' || entry?.type === 'reload') return;
+    if (location.pathname !== '/' || location.hash || window.scrollY > 4 || reduced.matches || entry?.type === 'back_forward') return;
 
     let cancelled = false;
     let timer;
-    const markSeen = () => { try { sessionStorage.setItem('manada-coach-intro', 'seen'); } catch { /* No storage is required. */ } };
     const events = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'focusin'];
     const removeListeners = () => {
       events.forEach(event => window.removeEventListener(event, cancel, true));
       window.removeEventListener('scroll', onScroll);
       reduced.removeEventListener('change', cancel);
     };
-    function cancel() { cancelled = true; clearTimeout(timer); markSeen(); removeListeners(); }
+    function cancel() { cancelled = true; clearTimeout(timer); removeListeners(); }
     function onScroll() { if (window.scrollY > 4) cancel(); }
     events.forEach(event => window.addEventListener(event, cancel, { capture: true, passive: true }));
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -65,7 +62,6 @@ function useCoachIntro(sectionRef) {
       timer = window.setTimeout(() => {
         removeListeners();
         if (cancelled || reduced.matches || location.hash || window.scrollY > 4) return;
-        markSeen();
         sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 1500);
     };
@@ -93,14 +89,14 @@ export default function CoachSection() {
       <div className="coach-photo-column">
         <div className="coach-visual">
           <div className="coach-blue-panel" aria-hidden="true"><span className="coach-panel-outline" /><span className="coach-panel-word">M</span></div>
-          <img className="coach-portrait" src="/assets/coach/julio-cesar.webp" alt="Coach Julio Cesar Manrique con camisa blanca, balón de básquet y pizarra táctica" width="240" height="640" />
+          <img className="coach-portrait" src="/assets/coach/julio-cesar-medio-cuerpo.webp" alt="Coach Julio Cesar Manrique de medio cuerpo, con camisa blanca, balón de básquet y pizarra táctica" width="200" height="330" />
           {photos.map((photo, i) => <figure className={`coach-orbit coach-orbit-${photo.key}`} key={photo.key} style={{ '--orbit-delay': `${i * -1.3}s`, '--reveal-delay': `${100 + i * 60}ms`, '--orbit-duration': `${4.8 + i * .45}s` }}><div className="coach-orbit-drift"><img src={`/assets/coach/${photo.file}`} alt={photo.alt} loading="lazy" /></div></figure>)}
           <div className="coach-nameplate"><span className="coach-role"><span>COACH PRINCIPAL</span></span><h2>JULIO CESAR<br />MANRIQUE</h2></div>
           <p className="coach-caption"><span aria-hidden="true" />Entrenador de Basketball</p>
         </div>
       </div>
       <div className="coach-experience">
-        <header className="coach-section-heading"><p>EL EQUIPO DETRÁS DEL EQUIPO</p><h2 id="coach-experience-title">EXPERIENCIA <span>DEPORTIVA</span></h2><span className="coach-heading-rule" aria-hidden="true" /></header>
+        <header className="coach-section-heading"><h2 id="coach-experience-title">EXPERIENCIA <span>DEPORTIVA</span></h2><span className="coach-heading-rule" aria-hidden="true" /></header>
         <div className="coach-timeline">{experience.map((entry, i) => <ExperienceCard {...entry} index={i} key={entry.year} />)}</div>
       </div>
     </div>
