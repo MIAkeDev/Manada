@@ -40,16 +40,8 @@ La cronología conserva íntegramente los datos facilitados de 2026, 2025 y 2024
 
 Para verificar la sección y sus comportamientos: inicia `npm.cmd run dev` y ejecuta `node scripts/check-coach.mjs`. Las capturas de revisión quedan en `.sites-runtime/`.
 
-## El club
-
-La vista `#club` reutiliza el encabezado del inicio y muestra una portada horizontal con la cancha y el recorte del equipo facilitado por el usuario. `src/ClubPage.jsx` y `src/club.css` contienen la descripción, horarios de Baby Basket (5 a 8 años, 5:00–6:15 p. m.) y Minibasket (9 a 12 años, 6:15–7:30 p. m.), ubicación en Campo Deportivo Garrincha–Miramar y acceso al formulario. Los días de entrenamiento se coordinan por WhatsApp, pues no se proporcionaron días concretos.
-
-El reel `DblKOLSRhJp` utiliza el reproductor incrustado de Instagram, cargado al aproximarse a esa sección. Mantiene un enlace directo al reel. La reproducción y disponibilidad dependen de Instagram.
-
-El equipo utiliza el recorte y las sombras suministrados en `img/equipo-recorte-usuario.png`, preparado previamente con exterior transparente en `public/assets/equipo-usuario.png`. La portada se funde con el contenido mediante degradados; el resto de secciones comparte un fondo continuo, tarjetas translúcidas y decoraciones flotantes ligeras. La navegación entre Inicio y El club usa View Transitions cuando el navegador lo admite, y los diálogos animan su apertura y cierre. Las anclas tienen desplazamiento suave; todas las animaciones respetan la preferencia de reducción de movimiento.
-
 ## Contacto e inscripciones
 
 El icono flotante y el formulario de inscripciones abren WhatsApp al número de la academia, `+51 932565916`. El formulario valida los campos obligatorios y prepara un mensaje; el visitante confirma el envío en WhatsApp. Los datos no se guardan en el sitio.
 
-La navegación muestra Inicio, El club e Inscripciones. Debajo del botón principal están los enlaces a Instagram y TikTok. `Únete al equipo` queda reservado para el grupo: define `VITE_WHATSAPP_GROUP_URL` en `.env.local` y vuelve a compilar cuando se disponga del enlace. Mientras tanto, muestra un aviso de próxima disponibilidad.
+La navegación muestra solo Inicio e Inscripciones. La portada, el perfil del entrenador, los efectos flotantes y las transiciones del formulario se conservan. Los enlaces antiguos a El club muestran Inicio. Debajo del botón principal están los enlaces a Instagram y TikTok. `Únete al equipo` queda reservado para el grupo: define `VITE_WHATSAPP_GROUP_URL` en `.env.local` y vuelve a compilar cuando se disponga del enlace. Mientras tanto, muestra un aviso de próxima disponibilidad.

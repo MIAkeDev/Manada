@@ -28,7 +28,7 @@ try {
   await page.getByRole('heading', { name: 'Juega en Manada.' }).waitFor();
   await page.keyboard.press('Escape');
   await page.getByRole('dialog').waitFor({ state: 'detached' });
-  if (await page.locator('.nav-link').count() !== 2) throw new Error('Unexpected navigation options.');
+  if (await page.locator('.nav-link').count() !== 1) throw new Error('Unexpected navigation options.');
   if (await page.locator('.whatsapp-button').getAttribute('href') !== 'https://wa.me/51932565916') throw new Error('Wrong WhatsApp contact.');
   if (await page.locator('.social-links a').count() !== 2) throw new Error('Social links missing.');
   await page.getByRole('button', { name: 'INSCRIPCIONES', exact: true }).click();
@@ -63,43 +63,18 @@ try {
   await page.keyboard.press('Escape');
   await page.getByRole('dialog').waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'Abrir menú' }).click();
-  await page.getByRole('button', { name: 'EL CLUB', exact: true }).click();
-  await page.getByRole('heading', { name: 'El básquet nos une. La Manada nos hace crecer.' }).waitFor();
-  if (await page.getByRole('dialog').count()) throw new Error('Club still opens as a dialog.');
-  for (const viewport of [{width:1440,height:960},{width:768,height:1024},{width:390,height:844},{width:320,height:740}]) {
-    await page.setViewportSize(viewport);
-    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw new Error(`Club overflows at ${viewport.width}px.`);
-    for (const selector of ['.club-team', '.club-court']) {
-      if (!await page.locator(selector).evaluate(img => img.complete && img.naturalWidth > 0)) throw new Error(`Club image failed: ${selector}`);
-    }
-    await page.screenshot({path:`.sites-runtime/club-${viewport.width}.png`,fullPage:true});
-  }
-  if (!(await page.locator('.club-hours').innerText()).includes('5:00 p. m. – 6:15 p. m.')) throw new Error('Missing Baby Basket schedule.');
-  if (!(await page.locator('.club-hours').innerText()).includes('6:15 p. m. – 7:30 p. m.')) throw new Error('Missing Minibasket schedule.');
-  if (await page.locator('.club-reel iframe').getAttribute('src') !== 'https://www.instagram.com/reel/DblKOLSRhJp/embed/') throw new Error('Wrong reel.');
-  await page.getByRole('link', {name:'Conoce nuestros horarios'}).click();
-  await page.waitForURL('**/#club-horarios');
-  if (!await page.locator('.club-page').isVisible()) throw new Error('Schedule anchor left the club view.');
-  await page.getByRole('button', {name:'Quiero inscribirme'}).click();
-  await page.locator('.registration-form').waitFor({state:'visible'});
-  await page.keyboard.press('Escape');
-  await page.getByRole('dialog').waitFor({ state: 'detached' });
-  await page.reload({waitUntil:'domcontentloaded'});
-  await page.locator('.club-page').waitFor({state:'visible'});
-  await page.getByRole('button', {name:'Abrir menú'}).click();
   await page.getByRole('button', {name:'INICIO',exact:true}).click();
   await page.locator('.hero-copy').waitFor({state:'visible'});
+  await page.goto('http://127.0.0.1:5173/#club',{waitUntil:'domcontentloaded'});
+  await page.waitForURL('**/#inicio');
+  if (await page.locator('.club-page').count() || await page.getByRole('button',{name:'EL CLUB',exact:true}).count()) throw new Error('Club remains published.');
   const animated = await browser.newPage({ viewport: { width: 1440, height: 960 } });
   animated.on('pageerror', error => errors.push(error.message));
   await animated.goto('http://127.0.0.1:5173/#inicio', { waitUntil: 'domcontentloaded' });
-  await animated.getByRole('button', { name: 'EL CLUB', exact: true }).click();
-  await animated.locator('.club-page').waitFor({state:'visible'});
-  await animated.waitForTimeout(600);
   await animated.getByRole('button', {name:'INSCRIPCIONES',exact:true}).click();
   await animated.locator('.registration-form').waitFor({state:'visible'});
   await animated.keyboard.press('Escape');
   await animated.getByRole('dialog').waitFor({state:'detached'});
-  await animated.goBack({waitUntil:'domcontentloaded'});
   await animated.locator('.hero-copy').waitFor({state:'visible'});
   await animated.close();
   if (errors.length) throw new Error(errors.join('\n'));
