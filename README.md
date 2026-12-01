@@ -40,7 +40,13 @@ La cronología conserva íntegramente los datos facilitados de 2026, 2025 y 2024
 
 Para verificar la sección y sus comportamientos: inicia `npm.cmd run dev` y ejecuta `node scripts/check-coach.mjs`. Las capturas de revisión quedan en `.sites-runtime/`.
 
-## WhatsApp
+## El club
+
+La vista `#club` reutiliza el encabezado del inicio y muestra una portada horizontal con la cancha y el recorte del equipo facilitado por el usuario. `src/ClubPage.jsx` y `src/club.css` contienen la descripción, horarios de Baby Basket (5 a 8 años, 5:00–6:15 p. m.) y Minibasket (9 a 12 años, 6:15–7:30 p. m.), ubicación en Campo Deportivo Garrincha–Miramar y acceso al formulario. Los días de entrenamiento se coordinan por WhatsApp, pues no se proporcionaron días concretos.
+
+El reel `DblKOLSRhJp` utiliza el reproductor incrustado de Instagram, cargado al aproximarse a esa sección. Mantiene un enlace directo al reel. La reproducción y disponibilidad dependen de Instagram.
+
+## Contacto e inscripciones
 
 El icono flotante y el formulario de inscripciones abren WhatsApp al número de la academia, `+51 932565916`. El formulario valida los campos obligatorios y prepara un mensaje; el visitante confirma el envío en WhatsApp. Los datos no se guardan en el sitio.
 

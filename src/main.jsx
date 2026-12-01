@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 import CoachSection from './CoachSection.jsx';
+import ClubPage from './ClubPage.jsx';
 
 const assets = '/assets/';
 const whatsappNumber = '51932565916';
@@ -76,13 +77,42 @@ function InfoDialog({ panel, onClose }) {
   </dialog>;
 }
 
+function SiteHeader({ isClub, menuOpen, setMenuOpen, navigate }) {
+  const links = [['INICIO', null], ['EL CLUB', 'club']];
+  return <header className="site-header">
+          <a className="brand" href="#inicio" aria-label="Manada Basketball — inicio" onClick={() => navigate(null)}><img src={`${assets}logo-portada.png`} alt="Manada Basketball" width="205" height="178" /></a>
+          <span className="header-divider" aria-hidden="true" />
+          <nav className={`navigation ${menuOpen ? 'is-open' : ''}`} id="navigation" aria-label="Navegación principal">{links.map(([label, target]) => <button key={label} className={`nav-link ${(target === 'club' ? isClub : !isClub) ? 'active' : ''}`} onClick={() => navigate(target)} aria-current={(target === 'club' ? isClub : !isClub) ? 'page' : undefined}>{label}</button>)}</nav>
+          <button className="registration" onClick={() => navigate('inscripciones')}><Icon name="users" /><span>INSCRIPCIONES</span></button>
+          <button className="menu-button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
+        </header>;
+}
+
 function App() {
   const [panel, setPanel] = useState(null);
+  const [isClub, setIsClub] = useState(() => location.hash.startsWith('#club'));
+  useEffect(() => {
+    const sync = () => { setIsClub(location.hash.startsWith('#club')); setPanel(null); setMenuOpen(false); if (location.hash === '#club' || location.hash === '#inicio') window.scrollTo({ top: 0, behavior: 'instant' }); };
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
-  const navigate = target => { setMenuOpen(false); setPanel(target); if (!target) document.getElementById('inicio')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  const links = [['INICIO', null], ['EL CLUB', 'club']];
+  const navigate = target => {
+    setMenuOpen(false);
+    if (target === 'club' || target === null) {
+      setPanel(null);
+      const next = target === 'club';
+      if (location.hash !== (next ? '#club' : '#inicio')) location.hash = next ? 'club' : 'inicio';
+      setIsClub(next);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else setPanel(target);
+  };
 
   return <>
+    {isClub ? <>
+      <div className="club-header"><SiteHeader isClub={isClub} menuOpen={menuOpen} setMenuOpen={setMenuOpen} navigate={navigate} /></div>
+      <ClubPage onRegister={() => navigate('inscripciones')} />
+    </> : <>
     <main className="hero" id="inicio">
       <div className="hero-stage">
         <div className="hero-art" aria-hidden="true"><div className="blue-panel" /><img className="art-photo" src={`${assets}balon-aro.webp`} alt="" fetchPriority="high" /></div>
@@ -94,13 +124,7 @@ function App() {
         </div>
         <svg className="accent-lines" viewBox="0 0 1774 887" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="silver-line"><stop stopColor="#c8d3dd" stopOpacity="0" /><stop offset=".55" stopColor="#abc5d4" /><stop offset="1" stopColor="#edf2f6" stopOpacity="0" /></linearGradient></defs><path d="M720 287 1045 168 865 246Z" fill="url(#silver-line)" /><path d="m290 887 272-100-55 100Z" fill="#dfe6ec" /></svg>
 
-        <header className="site-header">
-          <a className="brand" href="#inicio" aria-label="Manada Basketball — inicio" onClick={() => navigate(null)}><img src={`${assets}logo-portada.png`} alt="Manada Basketball" width="205" height="178" /></a>
-          <span className="header-divider" aria-hidden="true" />
-          <nav className={`navigation ${menuOpen ? 'is-open' : ''}`} id="navigation" aria-label="Navegación principal">{links.map(([label, target]) => <button key={label} className={`nav-link ${panel === target ? 'active' : ''}`} onClick={() => navigate(target)} aria-current={panel === target ? 'page' : undefined}>{label}</button>)}</nav>
-          <button className="registration" onClick={() => navigate('inscripciones')}><Icon name="users" /><span>INSCRIPCIONES</span></button>
-          <button className="menu-button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
-        </header>
+        <SiteHeader isClub={isClub} menuOpen={menuOpen} setMenuOpen={setMenuOpen} navigate={navigate} />
 
         <section className="hero-copy" aria-label="Manada Basketball">
           <h1 className="wordmark-frame"><img className="wordmark" src={`${assets}marca-manada.png`} alt="MANADA BASKETBALL" width="584" height="223" /><span className="wordmark-accent" aria-hidden="true" /></h1>
@@ -111,6 +135,7 @@ function App() {
       </div>
     </main>
     <CoachSection />
+    </>}
     <a className="whatsapp-button" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><img src={`${assets}whatsapp.svg`} width="33" height="33" alt="" /></a>
     <InfoDialog key={panel || 'closed'} panel={panel} onClose={() => setPanel(null)} />
   </>;

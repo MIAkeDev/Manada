@@ -8,7 +8,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1774, height: 887 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   await page.addInitScript(() => sessionStorage.setItem('manada-coach-intro', 'seen'));
   page.on('pageerror', error => errors.push(error.message));
-  page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
+  page.on('response', response => { if (response.url().startsWith('http://127.0.0.1:5173') && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   for (const selector of ['.wordmark', '.art-photo', '.brand img', '.whatsapp-button img']) {
@@ -61,8 +61,30 @@ try {
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Abrir menú' }).click();
   await page.getByRole('button', { name: 'EL CLUB', exact: true }).click();
-  await page.getByRole('heading', { name: 'Somos una manada.' }).waitFor();
+  await page.getByRole('heading', { name: 'El básquet nos une. La Manada nos hace crecer.' }).waitFor();
+  if (await page.getByRole('dialog').count()) throw new Error('Club still opens as a dialog.');
+  for (const viewport of [{width:1440,height:960},{width:768,height:1024},{width:390,height:844},{width:320,height:740}]) {
+    await page.setViewportSize(viewport);
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw new Error(`Club overflows at ${viewport.width}px.`);
+    for (const selector of ['.club-team', '.club-court']) {
+      if (!await page.locator(selector).evaluate(img => img.complete && img.naturalWidth > 0)) throw new Error(`Club image failed: ${selector}`);
+    }
+    await page.screenshot({path:`.sites-runtime/club-${viewport.width}.png`,fullPage:true});
+  }
+  if (!(await page.locator('.club-hours').innerText()).includes('5:00 p. m. – 6:15 p. m.')) throw new Error('Missing Baby Basket schedule.');
+  if (!(await page.locator('.club-hours').innerText()).includes('6:15 p. m. – 7:30 p. m.')) throw new Error('Missing Minibasket schedule.');
+  if (await page.locator('.club-reel iframe').getAttribute('src') !== 'https://www.instagram.com/reel/DblKOLSRhJp/embed/') throw new Error('Wrong reel.');
+  await page.getByRole('link', {name:'Conoce nuestros horarios'}).click();
+  await page.waitForURL('**/#club-horarios');
+  if (!await page.locator('.club-page').isVisible()) throw new Error('Schedule anchor left the club view.');
+  await page.getByRole('button', {name:'Quiero inscribirme'}).click();
+  await page.locator('.registration-form').waitFor({state:'visible'});
   await page.keyboard.press('Escape');
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('.club-page').waitFor({state:'visible'});
+  await page.getByRole('button', {name:'Abrir menú'}).click();
+  await page.getByRole('button', {name:'INICIO',exact:true}).click();
+  await page.locator('.hero-copy').waitFor({state:'visible'});
   if (errors.length) throw new Error(errors.join('\n'));
   console.log('PASS: Reference spacing, responsive layout, local assets, navigation, dialogs, and floating WhatsApp icon.');
 } finally { await browser.close(); }
