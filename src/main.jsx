@@ -4,8 +4,35 @@ import './styles.css';
 import CoachSection from './CoachSection.jsx';
 
 const assets = '/assets/';
-const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
-const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined;
+const whatsappNumber = '51932565916';
+const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+const groupUrl = import.meta.env.VITE_WHATSAPP_GROUP_URL || '';
+
+function SocialLinks() {
+  return <div className="social-links" aria-label="Redes sociales">
+    <a href="https://www.instagram.com/manada.basketball/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="instagram-color" x1="0" y1="1" x2="1" y2="0"><stop stopColor="#ffcf55"/><stop offset=".45" stopColor="#f33b67"/><stop offset="1" stopColor="#7949da"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#instagram-color)" strokeWidth="2.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#instagram-color)" strokeWidth="2.4"/><circle cx="17.5" cy="6.6" r="1.3" fill="#bd3aab"/></svg><span>Instagram</span></a>
+    <span className="social-divider" aria-hidden="true" />
+    <a href="https://www.tiktok.com/@manada.basketball" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.3 2.4 1.6 3.8 4 4.1v3a9 9 0 0 1-4-1.3V16a6 6 0 1 1-5-5.9v3.1a3 3 0 1 0 2 2.8Z" fill="#25f4ee" transform="translate(-.7 .6)"/><path d="M14 3h3c.3 2.4 1.6 3.8 4 4.1v3a9 9 0 0 1-4-1.3V16a6 6 0 1 1-5-5.9v3.1a3 3 0 1 0 2 2.8Z" fill="#fe2c55" transform="translate(.7 -.4)"/><path d="M14 3h3c.3 2.4 1.6 3.8 4 4.1v3a9 9 0 0 1-4-1.3V16a6 6 0 1 1-5-5.9v3.1a3 3 0 1 0 2 2.8Z" fill="#092740"/></svg><span>TikTok</span></a>
+  </div>;
+}
+
+function RegistrationForm() {
+  const submit = event => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const message = ['🏀 Solicitud de inscripción — Manada Basketball', '', `Deportista: ${data.get('student')}`, `Edad: ${data.get('age')} años`, `Apoderado o contacto responsable: ${data.get('guardian')}`, `Teléfono de contacto: ${data.get('phone')}`, `Experiencia: ${data.get('experience')}`, `Disponibilidad: ${data.get('availability') || 'Por coordinar'}`, `Consulta: ${data.get('notes') || 'Sin consulta adicional'}`].join('\n');
+    window.open(`${whatsappUrl}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  };
+  return <form className="registration-form" onSubmit={submit}>
+    <label>Nombre completo del deportista<input name="student" autoComplete="name" required maxLength={100} /></label>
+    <div className="form-row"><label>Edad<input name="age" type="number" min="3" max="99" required inputMode="numeric" /></label><label>Teléfono de contacto<input name="phone" type="tel" autoComplete="tel" required pattern="[+0-9() .-]{7,20}" maxLength={20} /></label></div>
+    <label>Apoderado o contacto responsable<input name="guardian" required maxLength={100} placeholder="Si eres mayor de edad, puedes poner tu nombre" /></label>
+    <div className="form-row"><label>Experiencia<select name="experience" required defaultValue=""><option value="" disabled>Selecciona</option><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></label><label>Disponibilidad <span>(opcional)</span><select name="availability" defaultValue=""><option value="">Por coordinar</option><option>Mañanas</option><option>Tardes</option><option>Fines de semana</option></select></label></div>
+    <label>Tu consulta <span>(opcional)</span><textarea name="notes" rows="2" maxLength={500} placeholder="Cuéntanos qué te gustaría saber" /></label>
+    <p className="form-note">Al pulsar Enviar se abrirá WhatsApp con tus datos para que envíes la solicitud a la academia.</p>
+    <button className="solid-button form-send" type="submit">Enviar <span aria-hidden="true">🎁</span></button>
+  </form>;
+}
 
 function Icon({ name, size = 24 }) {
   const paths = {
@@ -21,14 +48,11 @@ function Icon({ name, size = 24 }) {
 
 const panelContent = {
   club: { label: 'EL CLUB', title: 'Somos una manada.', text: 'Formación, disciplina y pasión por el básquet. Un equipo que crece junto, dentro y fuera de la cancha.', items: ['Formación', 'Competencia', 'Valores', 'Comunidad'] },
-  categorias: { label: 'CATEGORÍAS', title: 'Un lugar en el equipo.', text: 'Nuestra manada cuenta con 4 categorías. Descubre el grupo de entrenamiento para ti y da el primer paso en la cancha.', items: ['Aprender los fundamentos', 'Crecer en equipo', 'Entrenar con disciplina', 'Disfrutar el básquet'] },
-  entrenamiento: { label: 'ENTRENAMIENTOS', title: 'Nos vemos en la cancha.', text: 'Formación, disciplina y mucha pasión por el juego.', schedule: true },
-  calendario: { label: 'CALENDARIO', title: 'El próximo encuentro.', text: 'Consulta nuestros entrenamientos y encuentros del equipo.', schedule: true },
-  noticias: { label: 'NOTICIAS', title: 'La Manada sigue creciendo.', text: 'Este será el espacio para las novedades del equipo, nuestros encuentros y todo lo que vivimos en la cancha.', items: ['La vida del club', 'Nuestros entrenamientos', 'El equipo en acción'] },
-  inscripciones: { label: 'INSCRIPCIONES', title: 'Únete a la Manada.', text: 'Tu próximo equipo empieza aquí. Conoce nuestras categorías y descubre el próximo entrenamiento.', join: true },
+  inscripciones: { label: 'INSCRIPCIONES', title: 'Tu lugar en la cancha.', text: 'Déjanos tus datos y coordinemos tu ingreso a la academia.', form: true },
+  grupo: { label: 'NUESTRA COMUNIDAD', title: 'Juega en Manada.', text: 'Muy pronto podrás unirte a nuestro grupo de WhatsApp desde aquí.' },
 };
 
-function InfoDialog({ panel, onClose, onNavigate }) {
+function InfoDialog({ panel, onClose }) {
   const ref = useRef(null);
   const content = panelContent[panel];
   useEffect(() => {
@@ -47,8 +71,7 @@ function InfoDialog({ panel, onClose, onNavigate }) {
       <h2 id="dialog-title">{content.title}</h2>
       <p className="dialog-description">{content.text}</p>
       {content.items && <ul className="dialog-list">{content.items.map(item => <li key={item}>{item}</li>)}</ul>}
-      {content.schedule && <div className="dialog-schedule"><p><Icon name="calendar" />Sáb, 14 de Jun.</p><p><Icon name="clock" />09:00 – 11:00 h</p></div>}
-      {content.join ? <div className="dialog-actions"><button className="solid-button" onClick={() => onNavigate('categorias')}>Ver categorías<Icon name="arrow" /></button><button className="text-button" onClick={() => onNavigate('entrenamiento')}>Próximo entrenamiento<Icon name="arrow" size={18} /></button></div> : <button className="solid-button" onClick={onClose}>Volver al inicio<Icon name="arrow" /></button>}
+      {content.form ? <RegistrationForm /> : <button className="solid-button" onClick={onClose}>Volver al inicio<Icon name="arrow" /></button>}
     </div>
   </dialog>;
 }
@@ -56,8 +79,8 @@ function InfoDialog({ panel, onClose, onNavigate }) {
 function App() {
   const [panel, setPanel] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const navigate = target => { setMenuOpen(false); setPanel(target); };
-  const links = [['INICIO', null], ['EL CLUB', 'club'], ['CATEGORÍAS', 'categorias'], ['ENTRENAMIENTOS', 'entrenamiento'], ['CALENDARIO', 'calendario'], ['NOTICIAS', 'noticias']];
+  const navigate = target => { setMenuOpen(false); setPanel(target); if (!target) document.getElementById('inicio')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const links = [['INICIO', null], ['EL CLUB', 'club']];
 
   return <>
     <main className="hero" id="inicio">
@@ -82,13 +105,14 @@ function App() {
         <section className="hero-copy" aria-label="Manada Basketball">
           <h1 className="wordmark-frame"><img className="wordmark" src={`${assets}marca-manada.png`} alt="MANADA BASKETBALL" width="584" height="223" /><span className="wordmark-accent" aria-hidden="true" /></h1>
           <p>Formación, disciplina y<br /><span className="passion">pasión</span> por el básquet.</p>
-          <button className="join-button" onClick={() => navigate('inscripciones')}><span>ÚNETE AL EQUIPO</span><Icon name="arrow" /></button>
+          {groupUrl ? <a className="join-button" href={groupUrl} target="_blank" rel="noopener noreferrer"><span>ÚNETE AL EQUIPO</span><Icon name="arrow" /></a> : <button className="join-button" onClick={() => navigate('grupo')}><span>ÚNETE AL EQUIPO</span><Icon name="arrow" /></button>}
+          <SocialLinks />
         </section>
       </div>
     </main>
     <CoachSection />
-    <a className="whatsapp-button" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" aria-disabled={!whatsappUrl}><img src={`${assets}whatsapp.svg`} width="33" height="33" alt="" /></a>
-    <InfoDialog key={panel || 'closed'} panel={panel} onClose={() => setPanel(null)} onNavigate={navigate} />
+    <a className="whatsapp-button" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><img src={`${assets}whatsapp.svg`} width="33" height="33" alt="" /></a>
+    <InfoDialog key={panel || 'closed'} panel={panel} onClose={() => setPanel(null)} />
   </>;
 }
 

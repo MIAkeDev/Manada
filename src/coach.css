@@ -7,7 +7,8 @@
 .coach-visual { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1; }
 .coach-blue-panel { position: absolute; z-index: 1; left: 30%; top: 10%; width: 60%; height: 74%; overflow: hidden; border-radius: 28px; transform: skewX(-10deg); background: radial-gradient(ellipse at 15% 40%, #296581, transparent 75%), linear-gradient(140deg, #153c56, #082b45); box-shadow: 0 18px 38px #0b355813; }
 .coach-panel-outline, .coach-panel-word { display: none; }
-.coach-portrait { position: absolute; z-index: 3; top: 0; left: 36%; width: auto; height: 92%; max-width: none; object-fit: contain; object-position: top; filter: drop-shadow(0 7px 10px #061f341a); transition: opacity .6s ease; }
+.coach-portrait { position: absolute; z-index: 3; top: 0; left: 25%; width: auto; height: 86%; max-width: none; object-fit: contain; object-position: top; mask-image: linear-gradient(#000 92%, transparent); filter: drop-shadow(0 7px 10px #061f341a); transition: opacity .6s ease; }
+.coach-section::before { content: ''; position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 70px; background: linear-gradient(#f7fafc, #f7fafc00); pointer-events: none; }
 .coach-orbit { position: absolute; z-index: 4; margin: 0; aspect-ratio: 1; opacity: 0; transform: translateY(10px); transition: opacity .5s ease var(--reveal-delay), transform .5s ease var(--reveal-delay); }
 .coach-orbit-drift { width: 100%; height: 100%; padding: 4px; border-radius: 50%; background: #fff; box-shadow: 0 10px 24px #123d5726; animation: coach-orbit var(--orbit-duration) ease-in-out var(--orbit-delay) infinite; transition: box-shadow .25s; }
 .coach-orbit img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transition: transform .25s; }

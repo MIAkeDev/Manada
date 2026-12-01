@@ -34,14 +34,14 @@ Importa el repositorio en Vercel. `vercel.json` configura Vite, `npm run build` 
 
 ## Sección del entrenador
 
-`src/CoachSection.jsx` y `src/coach.css` implementan la composición independiente bajo la portada. Las cuatro capturas de `img` se convierten a WebP en `public/assets/coach/`; la foto `img/pincipal.png` se conserva y se prepara con transparencia mediante `scripts/prepare-coach.py`. El script usa Pillow, NumPy, OpenCV y U2NetP en `.sites-runtime/u2netp.onnx`, sin regenerar el rostro ni cambiar las proporciones del entrenador.
+`src/CoachSection.jsx` y `src/coach.css` implementan la composición independiente bajo la portada. Las cuatro capturas de `img` se convierten a WebP en `public/assets/coach/`. La foto actual procede de `img/princi.jpeg` y se prepara con transparencia mediante `scripts/prepare-princi.py`; el archivo original y las versiones previas se conservan. Los scripts usan Pillow, NumPy, OpenCV y U2NetP en `.sites-runtime/u2netp.onnx`, sin regenerar el rostro ni cambiar las proporciones del entrenador.
 
-La cronología conserva íntegramente los datos facilitados de 2026, 2025 y 2024. La fotografía principal se muestra de medio cuerpo y ampliada, con las fotografías circulares distribuidas según la referencia. Las animaciones independientes y la entrada de la sección usan CSS e IntersectionObserver. La introducción espera 1,5 segundos tras cargar la portada y se ejecuta una vez por carga, incluidas las recargas desde el inicio; se cancela con interacción manual y se omite para anclas, posiciones restauradas, navegación de regreso y reducción de movimiento.
+La cronología conserva íntegramente los datos facilitados de 2026, 2025 y 2024. La fotografía principal se muestra de medio cuerpo y ampliada, con las fotografías circulares distribuidas según la referencia. Un degradado une la portada con la sección, sin separadores rígidos. La introducción espera 1,5 segundos y baja durante 2,4 segundos con una curva progresiva controlada por requestAnimationFrame; limita saltos entre fotogramas y permite interrumpirla con interacción manual o al cambiar de pestaña. Se mantiene la omisión para anclas, posiciones restauradas, navegación de regreso y reducción de movimiento.
 
 Para verificar la sección y sus comportamientos: inicia `npm.cmd run dev` y ejecuta `node scripts/check-coach.mjs`. Las capturas de revisión quedan en `.sites-runtime/`.
 
 ## WhatsApp
 
-Define `VITE_WHATSAPP_NUMBER` con el número completo, incluido el código de país y sin símbolos, en `.env.local`. Vuelve a compilar para incluirlo en producción. El icono permanece sin destino mientras no se confirme ese número. No envía mensajes automáticamente.
+El icono flotante y el formulario de inscripciones abren WhatsApp al número de la academia, `+51 932565916`. El formulario valida los campos obligatorios y prepara un mensaje; el visitante confirma el envío en WhatsApp. Los datos no se guardan en el sitio.
 
-La portada no recibe inscripciones ni envía datos: los botones abren información del club. El enlace de WhatsApp, una vez configurado, abre una conversación por iniciativa del visitante.
+La navegación muestra Inicio, El club e Inscripciones. Debajo del botón principal están los enlaces a Instagram y TikTok. `Únete al equipo` queda reservado para el grupo: define `VITE_WHATSAPP_GROUP_URL` en `.env.local` y vuelve a compilar cuando se disponga del enlace. Mientras tanto, muestra un aviso de próxima disponibilidad.

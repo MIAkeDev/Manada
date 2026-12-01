@@ -46,28 +46,50 @@ function useCoachIntro(sectionRef) {
 
     let cancelled = false;
     let timer;
+    let frame;
+    let animating = false;
     const events = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'focusin'];
     const removeListeners = () => {
       events.forEach(event => window.removeEventListener(event, cancel, true));
       window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibility);
       reduced.removeEventListener('change', cancel);
     };
-    function cancel() { cancelled = true; clearTimeout(timer); removeListeners(); }
-    function onScroll() { if (window.scrollY > 4) cancel(); }
+    function cancel() { cancelled = true; clearTimeout(timer); cancelAnimationFrame(frame); animating = false; removeListeners(); }
+    function onScroll() { if (!animating && window.scrollY > 4) cancel(); }
+    function onVisibility() { if (document.hidden) cancel(); }
     events.forEach(event => window.addEventListener(event, cancel, { capture: true, passive: true }));
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
     reduced.addEventListener('change', cancel);
     const begin = () => {
       if (cancelled || location.hash || window.scrollY > 4) return;
       timer = window.setTimeout(() => {
-        removeListeners();
         if (cancelled || reduced.matches || location.hash || window.scrollY > 4) return;
-        sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const section = sectionRef.current;
+        if (!section) return;
+        const from = window.scrollY;
+        const target = Math.min(from + section.getBoundingClientRect().top, document.documentElement.scrollHeight - window.innerHeight);
+        const duration = 2400;
+        let previous;
+        let elapsed = 0;
+        animating = true;
+        const step = now => {
+          if (cancelled || reduced.matches) { cancel(); return; }
+          if (previous !== undefined) elapsed += Math.min(now - previous, 48);
+          previous = now;
+          const t = Math.min(elapsed / duration, 1);
+          const eased = t * t * t * (t * (t * 6 - 15) + 10);
+          window.scrollTo({ top: from + (target - from) * eased, behavior: 'instant' });
+          if (t < 1) frame = requestAnimationFrame(step);
+          else { animating = false; removeListeners(); }
+        };
+        frame = requestAnimationFrame(step);
       }, 1500);
     };
     if (document.readyState === 'complete') begin();
     else window.addEventListener('load', begin, { once: true });
-    return () => { clearTimeout(timer); removeListeners(); window.removeEventListener('load', begin); };
+    return () => { cancelled = true; clearTimeout(timer); cancelAnimationFrame(frame); removeListeners(); window.removeEventListener('load', begin); };
   }, [sectionRef]);
 }
 
@@ -89,7 +111,7 @@ export default function CoachSection() {
       <div className="coach-photo-column">
         <div className="coach-visual">
           <div className="coach-blue-panel" aria-hidden="true"><span className="coach-panel-outline" /><span className="coach-panel-word">M</span></div>
-          <img className="coach-portrait" src="/assets/coach/julio-cesar-medio-cuerpo.webp" alt="Coach Julio Cesar Manrique de medio cuerpo, con camisa blanca, balón de básquet y pizarra táctica" width="200" height="330" />
+          <img className="coach-portrait" src="/assets/coach/princi-medio-cuerpo.webp" alt="Coach Julio Cesar Manrique de medio cuerpo, con chaqueta azul y verde y un balón de básquet" width="500" height="580" />
           {photos.map((photo, i) => <figure className={`coach-orbit coach-orbit-${photo.key}`} key={photo.key} style={{ '--orbit-delay': `${i * -1.3}s`, '--reveal-delay': `${100 + i * 60}ms`, '--orbit-duration': `${4.8 + i * .45}s` }}><div className="coach-orbit-drift"><img src={`/assets/coach/${photo.file}`} alt={photo.alt} loading="lazy" /></div></figure>)}
           <div className="coach-nameplate"><span className="coach-role"><span>COACH PRINCIPAL</span></span><h2>JULIO CESAR<br />MANRIQUE</h2></div>
           <p className="coach-caption"><span aria-hidden="true" />Entrenador de Basketball</p>
