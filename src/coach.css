@@ -4,7 +4,7 @@
 .coach-section::after { content: ''; position: absolute; z-index: -1; bottom: -57px; right: -5%; width: 55%; height: 85px; transform: rotate(-4deg); border-radius: 70% 40% 0 0; border-top: 14px solid #00cad5; background: #082c48; }
 .coach-layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 51fr) minmax(0, 49fr); gap: clamp(35px, 4.2vw, 70px); max-width: 1600px; margin-inline: auto; align-items: start; }
 .coach-photo-column { position: relative; min-width: 0; }
-.coach-visual { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1; }
+.coach-visual { position: relative; container-type: inline-size; width: 85%; margin-inline: auto; aspect-ratio: 1; }
 .coach-blue-panel { position: absolute; z-index: 1; left: 30%; top: 10%; width: 60%; height: 74%; overflow: hidden; border-radius: 28px; transform: skewX(-10deg); background: radial-gradient(ellipse at 15% 40%, #296581, transparent 75%), linear-gradient(140deg, #153c56, #082b45); box-shadow: 0 18px 38px #0b355813; }
 .coach-panel-outline, .coach-panel-word { display: none; }
 .coach-portrait { position: absolute; z-index: 3; top: 0; left: 25%; width: auto; height: 86%; max-width: none; object-fit: contain; object-position: top; mask-image: linear-gradient(#000 92%, transparent); filter: drop-shadow(0 7px 10px #061f341a); transition: opacity .6s ease; }
