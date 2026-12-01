@@ -1,8 +1,14 @@
 .club-header { position: relative; container-type: inline-size; background: #fbfcfd; }
-.club-header .site-header { position: relative; height: clamp(125px, 10.5vw, 185px); }
-.club-header .registration { color: #092740; border-color: #a8becb; }
+.club-header .site-header { position: relative; display: flex; align-items: center; gap: 28px; height: 88px; padding: 10px 6%; }
+.club-header .registration { position: static; width: auto; height: 40px; margin-left: auto; padding: 0 20px; gap: 9px; font-size: 12px; color: #092740; border-color: #a8becb; }
+.club-header .registration svg { width: 20px; height: 20px; }
 .club-header .registration:hover { background: #e5f4f7; }
-.club-header .brand { top: .7cqw; width: 7.5%; }
+.club-header .brand { position: static; width: 70px; flex-shrink: 0; }
+@media (min-width: 1101px) {
+  .club-header .header-divider { position: static; height: 28px; margin-inline: 8px 10px; }
+  .club-header .navigation { position: static; gap: 30px; }
+  .club-header .nav-link { font-size: 13px; padding: 10px 0; }
+}
 .club-page { overflow: clip; background: radial-gradient(ellipse at 8% 36%, #c9eff133, transparent 26%), radial-gradient(ellipse at 95% 68%, #cbe9f34d, transparent 30%), #f8fbfd; color: #092740; }
 .club-cover { position: relative; isolation: isolate; overflow: hidden; min-height: 530px; height: min(46vw, 680px); background: #082c48; }
 .club-court { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -3; }
@@ -79,4 +85,16 @@
   .club-float-ring { left: 4%; top: 62%; width: 13px; height: 13px; }
   .club-float-spark { top: 92%; left: 8%; width: 26px; }
   .club-location { padding: 23px; }
+}
+@media (max-width: 1100px) {
+  .club-header .site-header { height: 80px; gap: 14px; padding-block: 10px; }
+  .club-header .brand { width: 62px; }
+  .club-header .navigation { top: 72px; }
+}
+@media (max-width: 700px) {
+  .club-header .site-header { height: 74px; gap: 10px; }
+  .club-header .brand { width: 52px; }
+  .club-header .registration { height: 36px; font-size: 10px; padding-inline: 12px; gap: 7px; }
+  .club-header .registration svg { width: 18px; height: 18px; }
+  .club-header .navigation { top: 68px; }
 }
