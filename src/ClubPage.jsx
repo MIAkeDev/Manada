@@ -8,6 +8,7 @@ export default function ClubPage({ onRegister }) {
     <section className="club-cover" aria-labelledby="club-title">
       <img className="club-court" src="/assets/cancha-completa.webp" alt="" />
       <div className="club-cover-shade" />
+      <div className="club-floating" aria-hidden="true"><span className="club-float-ring" /><span className="club-float-spark" /><span className="club-float-ball"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5v30M9 10c13 5 13 15 0 20M31 10c-13 5-13 15 0 20"/></svg></span><span className="club-float-note">Un equipo. Una familia.</span></div>
       <div className="club-cover-content">
         <p className="club-kicker">EL CLUB · MANADA BASKETBALL</p>
         <h1 id="club-title">El básquet nos une.<br /><span>La Manada nos hace crecer.</span></h1>

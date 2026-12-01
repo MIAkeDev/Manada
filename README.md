@@ -46,6 +46,8 @@ La vista `#club` reutiliza el encabezado del inicio y muestra una portada horizo
 
 El reel `DblKOLSRhJp` utiliza el reproductor incrustado de Instagram, cargado al aproximarse a esa sección. Mantiene un enlace directo al reel. La reproducción y disponibilidad dependen de Instagram.
 
+El equipo utiliza el recorte y las sombras suministrados en `img/equipo-recorte-usuario.png`, preparado previamente con exterior transparente en `public/assets/equipo-usuario.png`. La portada se funde con el contenido mediante degradados; el resto de secciones comparte un fondo continuo, tarjetas translúcidas y decoraciones flotantes ligeras. La navegación entre Inicio y El club usa View Transitions cuando el navegador lo admite, y los diálogos animan su apertura y cierre. Las anclas tienen desplazamiento suave; todas las animaciones respetan la preferencia de reducción de movimiento.
+
 ## Contacto e inscripciones
 
 El icono flotante y el formulario de inscripciones abren WhatsApp al número de la academia, `+51 932565916`. El formulario valida los campos obligatorios y prepara un mensaje; el visitante confirma el envío en WhatsApp. Los datos no se guardan en el sitio.

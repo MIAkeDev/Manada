@@ -3,6 +3,12 @@
 :root { font-family: 'Poppins', Arial, sans-serif; color: #092740; background: #fbfbfc; font-weight: 400; font-synthesis: none; }
 * { box-sizing: border-box; }
 body { margin: 0; }
+html { scroll-behavior: smooth; }
+::view-transition-old(root) { animation: view-out .3s ease both; }
+::view-transition-new(root) { animation: view-in .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes view-out { to { opacity: 0; } }
+@keyframes view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@supports not (view-transition-name: none) { .club-page, .hero { animation: view-in .5s ease both; } }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { border: 0; font: inherit; color: inherit; cursor: pointer; }
 button svg { flex-shrink: 0; }
@@ -77,6 +83,14 @@ h1 { margin: 0; line-height: 0; }
 
 .info-dialog { color: #0b2c46; background: #fff; border: 1px solid #d4e0e9; border-radius: 22px; max-width: 540px; width: calc(100% - 36px); max-height: 90svh; padding: 0; box-shadow: 0 20px 90px #001e3d26; overflow: auto; }
 .info-dialog::backdrop { background: #001d3c66; backdrop-filter: blur(6px); }
+.info-dialog[open] { animation: dialog-in .35s cubic-bezier(.22,1,.36,1) both; }
+.info-dialog[open]::backdrop { animation: backdrop-in .3s ease both; }
+.info-dialog.is-closing { animation: dialog-out .22s ease both; }
+.info-dialog.is-closing::backdrop { animation: backdrop-out .22s ease both; }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes dialog-out { to { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes backdrop-out { to { opacity: 0; } }
 .dialog-content { position: relative; padding: 30px 38px 38px; }
 .close-button { position: absolute; right: 18px; top: 18px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #eff4f7; }
 .close-button:hover { background: #dceaf2; }
@@ -158,3 +172,4 @@ h1 { margin: 0; line-height: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; } }

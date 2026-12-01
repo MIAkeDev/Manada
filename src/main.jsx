@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 import './styles.css';
 import CoachSection from './CoachSection.jsx';
 import ClubPage from './ClubPage.jsx';
@@ -55,6 +56,15 @@ const panelContent = {
 
 function InfoDialog({ panel, onClose }) {
   const ref = useRef(null);
+  const closeTimer = useRef(null);
+  const [closing, setClosing] = useState(false);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  const requestClose = () => {
+    if (closing) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { onClose(); return; }
+    setClosing(true);
+    closeTimer.current = window.setTimeout(onClose, 220);
+  };
   const content = panelContent[panel];
   useEffect(() => {
     if (!content) return;
@@ -64,15 +74,15 @@ function InfoDialog({ panel, onClose }) {
     return () => { document.body.style.overflow = previous; };
   }, [panel, content]);
   if (!content) return null;
-  return <dialog ref={ref} className="info-dialog" onCancel={onClose} onClick={event => { if (event.target === event.currentTarget) onClose(); }} aria-labelledby="dialog-title">
+  return <dialog ref={ref} className={`info-dialog ${closing ? 'is-closing' : ''}`} onCancel={event => { event.preventDefault(); requestClose(); }} onClick={event => { if (event.target === event.currentTarget) requestClose(); }} aria-labelledby="dialog-title">
     <div className="dialog-content">
-      <button className="close-button" aria-label="Cerrar" onClick={onClose}><Icon name="close" /></button>
+      <button className="close-button" aria-label="Cerrar" onClick={requestClose}><Icon name="close" /></button>
       <img className="dialog-logo" src={`${assets}logo-portada.png`} alt="Manada Basketball" />
       <p className="eyebrow">{content.label}</p>
       <h2 id="dialog-title">{content.title}</h2>
       <p className="dialog-description">{content.text}</p>
       {content.items && <ul className="dialog-list">{content.items.map(item => <li key={item}>{item}</li>)}</ul>}
-      {content.form ? <RegistrationForm /> : <button className="solid-button" onClick={onClose}>Volver al inicio<Icon name="arrow" /></button>}
+      {content.form ? <RegistrationForm /> : <button className="solid-button" onClick={requestClose}>Volver al inicio<Icon name="arrow" /></button>}
     </div>
   </dialog>;
 }
@@ -80,7 +90,7 @@ function InfoDialog({ panel, onClose }) {
 function SiteHeader({ isClub, menuOpen, setMenuOpen, navigate }) {
   const links = [['INICIO', null], ['EL CLUB', 'club']];
   return <header className="site-header">
-          <a className="brand" href="#inicio" aria-label="Manada Basketball — inicio" onClick={() => navigate(null)}><img src={`${assets}logo-portada.png`} alt="Manada Basketball" width="205" height="178" /></a>
+          <a className="brand" href="#inicio" aria-label="Manada Basketball — inicio" onClick={event => { event.preventDefault(); navigate(null); }}><img src={`${assets}logo-portada.png`} alt="Manada Basketball" width="205" height="178" /></a>
           <span className="header-divider" aria-hidden="true" />
           <nav className={`navigation ${menuOpen ? 'is-open' : ''}`} id="navigation" aria-label="Navegación principal">{links.map(([label, target]) => <button key={label} className={`nav-link ${(target === 'club' ? isClub : !isClub) ? 'active' : ''}`} onClick={() => navigate(target)} aria-current={(target === 'club' ? isClub : !isClub) ? 'page' : undefined}>{label}</button>)}</nav>
           <button className="registration" onClick={() => navigate('inscripciones')}><Icon name="users" /><span>INSCRIPCIONES</span></button>
@@ -91,20 +101,23 @@ function SiteHeader({ isClub, menuOpen, setMenuOpen, navigate }) {
 function App() {
   const [panel, setPanel] = useState(null);
   const [isClub, setIsClub] = useState(() => location.hash.startsWith('#club'));
+  const [menuOpen, setMenuOpen] = useState(false);
+  const changeView = next => {
+    const update = () => { flushSync(() => { setIsClub(next); setPanel(null); setMenuOpen(false); }); window.scrollTo({ top: 0, behavior: 'instant' }); };
+    if (next !== isClub && document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(update);
+    else update();
+  };
   useEffect(() => {
-    const sync = () => { setIsClub(location.hash.startsWith('#club')); setPanel(null); setMenuOpen(false); if (location.hash === '#club' || location.hash === '#inicio') window.scrollTo({ top: 0, behavior: 'instant' }); };
+    const sync = () => { const next = location.hash.startsWith('#club'); if (next !== isClub) changeView(next); };
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
-  }, []);
-  const [menuOpen, setMenuOpen] = useState(false);
+  }, [isClub]);
   const navigate = target => {
     setMenuOpen(false);
     if (target === 'club' || target === null) {
-      setPanel(null);
       const next = target === 'club';
-      if (location.hash !== (next ? '#club' : '#inicio')) location.hash = next ? 'club' : 'inicio';
-      setIsClub(next);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (location.hash !== (next ? '#club' : '#inicio')) history.pushState(null, '', next ? '#club' : '#inicio');
+      changeView(next);
     } else setPanel(target);
   };
 
